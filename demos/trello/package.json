@@ -1,0 +1,30 @@
+{
+  "name": "trello-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@remix-run/dom": "jam",
+    "@remix-run/events": "jam",
+    "@remix-run/fetch-router": "workspace:*",
+    "@remix-run/headers": "workspace:*",
+    "@remix-run/node-fetch-server": "workspace:*",
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^24.6.0",
+    "esbuild": "^0.25.10",
+    "tsx": "^4.20.6"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development tsx watch server.ts",
+    "dev:browser": "esbuild app/assets/*.tsx --outbase=app/assets --outdir=public/assets --bundle --minify --splitting --format=esm --entry-names='[dir]/[name]' --chunk-names='chunks/[name]-[hash]' --sourcemap --watch",
+    "start": "tsx server.ts",
+    "test": "NODE_ENV=test tsx --test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "typecheck": "tsc --noEmit"
+  }
+}

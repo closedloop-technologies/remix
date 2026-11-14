@@ -38,6 +38,9 @@
       "esbuild",
       "sharp",
       "workerd"
+    ],
+    "ignoredBuiltDependencies": [
+      "better-sqlite3"
     ]
   }
 }

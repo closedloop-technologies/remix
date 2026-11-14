@@ -1,0 +1,5 @@
+node_modules
+public
+tmp
+*.db
+*.db-journal
